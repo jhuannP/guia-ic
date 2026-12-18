@@ -36,13 +36,13 @@
     $('legenda').textContent=legenda;
   }
   const controle=(titulo,opcoes)=>'<label>'+titulo+' <select id="variavel">'+opcoes.map(v=>'<option>'+v+'</option>').join('')+'</select></label>';
-  const faixa=texto=>'<label>'+texto+'<input id="faixa" type="range" min="0" step="1" value="0"></label>';
+  const faixa=texto=>'<label>'+texto+'<input id="faixaLab" type="range" min="0" step="1" value="0"></label>';
   function cronologia(){
     inicio('Qual janela representa 160 Ma?',
       controle('Intervalos',[20,30,40])+faixa('Posição na sequência')+
       '<button class="textoBotao" id="perto">Perto de 160 Ma</button><button class="textoBotao" id="minimo">Mínimo na faixa</button>',
       'CV por janela da GTS2020. O ponto laranja marca a seleção. O sombreado indica a faixa de 155 a 165 Ma. Cada deslocamento troca um único intervalo.');
-    const f=$('faixa'),v=$('variavel');
+    const f=$('faixaLab'),v=$('variavel');
     let serie;
     function alvo(k){
       const w=Number(v.value);
@@ -67,7 +67,7 @@
     inicio('Quais parâmetros produziram cada ponto?',
       controle('Família',['H0 · clássica','H1 · aditiva'])+faixa('Configuração')+'<button class="textoBotao" id="menor">Ver menor CV da família</button>',
       'Cada ponto é uma configuração, na ordem do CSV. Azul indica H0 e verde indica H1. A linha horizontal marca CV = 0,70. O eixo horizontal identifica a linha de dados e não representa tempo.');
-    const f=$('faixa'),v=$('variavel');
+    const f=$('faixaLab'),v=$('variavel');
     const modelos={static:'Estático',linear:'Barreira linear',symmetric_periodic:'Modulação simétrica',additive_periodic:'Força aditiva'};
     pintar=()=>{
       const j=Number(f.value),[h,m,cv,n,A,T,s]=D.envelope[j],[a,b,alpha,seed]=D.parametros[j];
@@ -102,7 +102,7 @@
     inicio('Como o sinal responde ao empurrão?',
       controle('Condição',['Sem força','A = 0,16 · T = 289','A = 0,45 · T = 275'])+faixa('Tempo local')+'<button id="rodar" class="textoBotao">Reproduzir trecho</button>',
       'Trecho do piloto em unidades do modelo. O tempo local começa após o descarte. A linha vertical marca a amostra exibida. O gráfico mostra valores de uma trajetória, sem estimar o espectro novamente.');
-    const f=$('faixa'),v=$('variavel'),botao=$('rodar');
+    const f=$('faixaLab'),v=$('variavel'),botao=$('rodar');
     let serie,rodando=false,ultimo=0;
     function pausa(){rodando=false;cancelAnimationFrame(quadro);botao.textContent='Reproduzir trecho'}
     pintar=()=>{

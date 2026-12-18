@@ -272,3 +272,22 @@ dialog.zoom{width:95vw;max-height:95dvh}dialog.zoom #corpoModal{padding:0;backgr
  .paginas .contaPT{font-size:15px;gap:6px}
  .paginas .contaPT:has(math){scrollbar-width:thin}
 }
+
+/* Ano da pesquisa: amarelo = 1º ano (até o relatório de junho de 2026); roxo = 2º ano */
+.trecho.ano1{border-left-color:#ecd7ae}
+.trecho.ano2{border-left-color:#d6c4f0}
+.trecho.ano1.ativo{border-color:#cb8739;background:#fff4df}
+.tocando .trecho.ano1.ativo{background:#fff0d2}
+.trecho.ano2.ativo{border-color:#7b4fc4;background:#f1e9fc;color:#2a1846}
+.tocando .trecho.ano2.ativo{background:#ebdffb}
+.trecho.ano2 .fala{color:#6a3fb5}
+.trecho.semVoz p{font-style:normal}
+.selo-novo{display:inline-block;font:650 11px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:#5b33a3;background:#e6dafa;border-radius:4px;padding:2px 6px;vertical-align:.15em}
+.legenda-anos{display:flex;flex-wrap:wrap;gap:8px 16px;margin:-4px 0 18px;font:500 13px var(--sans);color:var(--suave)}
+.legenda-anos span{display:inline-flex;align-items:center;gap:6px}
+.legenda-anos span::before{content:"";width:14px;height:14px;border-radius:3px;display:inline-block}
+.legenda-anos .l1::before{background:#fff0d2;border-left:3px solid #cb8739}
+.legenda-anos .l2::before{background:#ebdffb;border-left:3px solid #7b4fc4}
+.marca-anos{display:inline-flex;gap:3px;margin-left:auto;padding-left:8px;font-style:normal}
+.marca-anos b{width:7px;height:7px;border-radius:50%;display:inline-block}
+.marca-anos .a1{background:#d9a04f}.marca-anos .a2{background:#7b4fc4}

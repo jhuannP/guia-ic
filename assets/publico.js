@@ -30,10 +30,10 @@
   const G=window.GUIA,$=id=>document.getElementById(id);
   const itens=[
     ['O que mudou desde junho','CV medido do mesmo jeito no registro e na simulação; teste da linha espectral no bloco M; fragilidades da grade revistas. Resultados de 18/12, ainda em revisão.'],
-    ['A pergunta do segundo ano','Quanto da organização de H1 vem de ressonância estocástica e quanto vem só da força? O teste: potência na frequência da força com o ruído variando e a força abaixo do limiar. É a pergunta certa? O teste a responde?'],
+    ['A pergunta do segundo ano','Quanto da organização de H1 vem de ressonância estocástica e quanto vem só da força? O teste: potência na frequência da força com o ruído variando e a força abaixo do limiar. É a pergunta certa? O teste a responde? Primeira rodada em 18/12: máximo interior em σ com força moderada (≈ 0,29 A_c), confirmado com sementes novas; força forte sem máximo na grade (cap. 12).'],
     ['O argumento de Lorito (2005)','A linha que H1 moderado prevê não aparece no bloco M (p = 0,755; poder 1,00 com idades exatas). Como ler isso? Qual a incerteza das idades relativas na sequência M? Incluir força multiplicativa ou de fase variável?'],
     ['O critério de comparação','Mínimo, máximo, média e mediana do CV em blocos de 234 intervalos. O alvo é o bloco M (121–170 Ma), o registro completo ou o registro sem o supercron?'],
-    ['Parâmetros e incerteza','Origem de a = b = 1, σ = 0,35 e limiar 0,3. A grade sem dimensão, com várias sementes e mínimo de inversões, está adequada? Quantas sementes bastam?'],
+    ['Parâmetros e incerteza','Origem de a = b = 1, σ = 0,35 e limiar 0,3. A grade sem dimensão, com várias sementes e mínimo de inversões, está adequada? Quantas sementes bastam? A grade rodou em 18/12 (cap. 8): em H1, cobertura do bloco M numa faixa diagonal; o resultado sobre H0 espera a leitura de Jhuann.'],
     ['O relatório final','Estrutura que segue junho, com o método detalhado e fim na pergunta de Fourier. Errata do relatório entregue (sinal de U′, mínimo de H0 de 0,905 com 4 inversões). Prazo e período da bolsa.'],
     ['O escopo até o fim da bolsa','Ruído de Lévy continua como perspectiva ou fica fora até o relatório final? As respostas são registradas antes de qualquer corrida nova.']
   ];

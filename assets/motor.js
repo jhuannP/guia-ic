@@ -20,7 +20,7 @@
   let narrador=temVoz(preferida)?preferida:'lua';
   seletor.value=narrador;
   const arquivo=id=>'assets/voz/'+narrador+'/'+id+'.m4a';
-  const marcas=(nome,id)=>temVoz(nome)?G.trilhas[nome][id]:[0,G.audio[id].segundos];
+  const marcas=(nome,id)=>id.includes('-s')?[0,0]:temVoz(nome)?G.trilhas[nome][id]:[0,G.audio[id].segundos];
 
   // Cada locução tem sua própria linha do tempo. Localiza a mesma frase e a
   // fração já ouvida dentro dela. A gravação antiga só tem duração por trecho.
@@ -33,9 +33,12 @@
   }
   function cronometrar(){
     caps.forEach((ch,n)=>{
-      ch.duracao=0;
-      ch.trechos.forEach((t,j)=>{
-        t.id=(n+1)+'-'+(j+1);t.tempo=ch.duracao;
+      ch.duracao=0;let k=0,m=0;
+      ch.trechos.forEach(t=>{
+        t.tempo=ch.duracao;
+        // Trechos sem narração não ocupam número de áudio: os arquivos gravados continuam valendo.
+        if(t.semVoz){t.id=(n+1)+'-s'+(++m);return}
+        t.id=(n+1)+'-'+(++k);
         ch.duracao+=marcas(narrador,t.id).at(-1);
       });
     });
@@ -50,7 +53,7 @@
     }
   }
   cronometrar();
-  $('lista').innerHTML=caps.map((ch,n)=>(secoes[n]?'<h3>'+secoes[n]+'</h3>':'')+'<button data-cap="'+n+'"><span>'+pad(n+1)+'</span>'+ch.nome+'</button>').join('');
+  $('lista').innerHTML=caps.map((ch,n)=>(secoes[n]?'<h3>'+secoes[n]+'</h3>':'')+'<button data-cap="'+n+'"><span>'+pad(n+1)+'</span>'+ch.nome+'<i class="marca-anos">'+[1,2].filter(a=>ch.trechos.some(t=>(t.ano||1)===a)).map(a=>'<b class="a'+a+'" title="'+a+'º ano"></b>').join('')+'</i></button>').join('');
   const indices=Array.from($('lista').querySelectorAll('button'));
   function menu(aberto){
     document.body.classList.toggle('aberto',aberto);$('sombra').hidden=!aberto;
@@ -66,11 +69,13 @@
     const linha=(t,j)=>{
       const citacoes=t.refs.map(k=>'<button class="citacao" data-ref="'+k+'" title="'+rotulo(k)+'" aria-label="Consultar '+rotulo(k)+'">'+(referencias.indexOf(k)+1)+'</button>').join('');
       return (j===t.grupo.inicio?'<h2>'+t.grupo.titulo+'</h2>':'')+
-        '<div class="trecho" data-i="'+j+'"><button class="fala" aria-label="Selecionar trecho '+(j+1)+'">'+icon('som')+'</button><p>'+t.texto+' <span class="citacoes">'+citacoes+'</span></p>'+
+        '<div class="trecho ano'+(t.ano||1)+(t.semVoz?' semVoz':'')+'" data-i="'+j+'"><button class="fala" aria-label="Selecionar trecho '+(j+1)+'">'+icon('som')+'</button><p>'+(t.semVoz?'<span class="selo-novo">novo · sem narração ainda</span> ':'')+t.texto+' <span class="citacoes">'+citacoes+'</span></p>'+
         (t.formula?'<div class="formula">'+t.formula+'</div>':'')+'</div>'+
         (cap.trechos[j+1]?.grupo!==t.grupo?'<button class="extraBtn" data-grupo="'+cap.grupos.indexOf(t.grupo)+'">'+icon('livro')+'Aprofundar no caderno '+icon('seta')+'</button>':'');
     };
-    texto.innerHTML='<div class="entrada"><div class="meta">Capítulo '+pad(c+1)+' <i></i> <span id="tempoCapitulo"></span></div><h1>'+cap.titulo+'</h1>'+
+    const anos=new Set(cap.trechos.map(t=>t.ano||1));
+    const legenda='<div class="legenda-anos">'+(anos.has(1)?'<span class="l1">1º ano · até o relatório de junho de 2026</span>':'')+(anos.has(2)?'<span class="l2">2º ano · o que veio depois</span>':'')+'</div>';
+    texto.innerHTML='<div class="entrada"><div class="meta">Capítulo '+pad(c+1)+' <i></i> <span id="tempoCapitulo"></span></div><h1>'+cap.titulo+'</h1>'+legenda+
       cap.trechos.map(linha).join('')+
       '<details class="revisao"><summary>Para revisar<br><b>'+cap.pergunta+'</b></summary><p>'+cap.resposta+'</p></details>'+
       '<details class="exercicios"><summary>Testar o que aprendi</summary>'+testesPorCapitulo[c].map(n=>'<h3>Questões do caderno · Entrada '+n+'</h3>'+G.testes[n].join('')).join('')+'</details>'+
@@ -143,21 +148,31 @@
     paragrafos.forEach((el,k)=>{el.classList.toggle('ativo',i===k);el.querySelector('.fala').setAttribute('aria-pressed',i===k)});
     if(!manual)rolar();
     if(!manual&&movel.matches&&apoio.classList.contains('maior'))expandir(false);
+    if(atual.semVoz&&ouvir&&!manual){
+      // Em reprodução, pula o trecho ainda sem narração (o texto continua na página).
+      const prox=cap.trechos.findIndex((t,k)=>k>i&&!t.semVoz);
+      if(prox>=0)return selecionar(c,prox,true);
+      if($('continuar').checked&&c+1<caps.length)return selecionar(c+1,0,true);
+      fim=true;
+    }
     if(atual!==anterior){
-      voz.pause();voz.src=arquivo(atual.id);
+      voz.pause();
+      if(atual.semVoz)voz.removeAttribute('src');else voz.src=arquivo(atual.id);
       G.mostrar(atual);
       $('conteudo').scrollTop=0;
       $('fontes').innerHTML='<h3>Fontes deste trecho</h3>'+atual.refs.map(k=>botaoFonte(k,referencias.indexOf(k)+1)).join('')+
         '<button class="extraBtn" data-grupo="'+cap.grupos.indexOf(atual.grupo)+'">'+icon('livro')+'Caderno · '+atual.grupo.leituras.length+' leituras '+icon('seta')+'</button>';
     }
-    voz.currentTime=offset;
+    if(!atual.semVoz)voz.currentTime=offset;
     controles();relogio();
+    if(atual.semVoz){$('status').textContent='Trecho novo · sem narração ainda · Trecho '+(i+1)+' de '+cap.trechos.length;return}
     if(ouvir)tocar();
   }
   function avancar(d,ouvir=!voz.paused){
     let n=c,j=i+d;
     if(j<0){if(!n)return;j=caps[--n].trechos.length-1}
     if(j>=cap.trechos.length){if(n===caps.length-1)return;n++;j=0}
+    if(ouvir&&d<0)while(j>0&&caps[n].trechos[j].semVoz)j--;
     selecionar(n,j,ouvir);
   }
   voz.onplay=voz.onpause=controles;voz.ontimeupdate=relogio;voz.onerror=erro;
@@ -174,14 +189,13 @@
     const nova=seletor.value;
     if(!temVoz(nova)||nova===narrador)return;
     const continuar=!voz.paused&&!fim;
-    const t=converterTempo(atual.id,voz.currentTime,narrador,nova);
+    const t=atual.semVoz?0:converterTempo(atual.id,voz.currentTime,narrador,nova);
     voz.pause();
     narrador=nova;
     gravar('narrador',narrador);
     cronometrar();exibirDuracao();
     // Trocar apenas o áudio preserva o laboratório, a fonte e a rolagem.
-    voz.src=arquivo(atual.id);
-    voz.currentTime=fim?0:t;
+    if(!atual.semVoz){voz.src=arquivo(atual.id);voz.currentTime=fim?0:t}
     controles();relogio();
     if(continuar)reproduzir();
   };

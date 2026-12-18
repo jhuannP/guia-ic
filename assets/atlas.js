@@ -81,7 +81,8 @@
     exp0_panel:'Controle estático e distribuição das residências',exp2_parameter_sweep_heatmap:'Varredura simétrica do exp2',
     exp4_additive_sweep_heatmap:'Varredura aditiva do exp4',gts2020_reconstructed_series:'Cronologia reconstruída para o artigo',
     chronology_sensitivity_comparison:'Comparação entre as três cronologias',envelope_cv_ranges:'Faixas de CV na grade e nas observações',
-    cv_janelas_tamanho_registro:'CV em blocos do tamanho do registro (resultado preliminar de 18/12)',h1_estatisticas_vs_amplitude:'Estatísticas do CV de H1 contra a força relativa ao limiar (18/12)',rota_b:'Linha espectral no bloco M e poder do teste (resultado preliminar de 18/12)'
+    cv_janelas_tamanho_registro:'CV em blocos do tamanho do registro (resultado preliminar de 18/12)',h1_estatisticas_vs_amplitude:'Estatísticas do CV de H1 contra a força relativa ao limiar (18/12)',rota_b:'Linha espectral no bloco M e poder do teste (resultado preliminar de 18/12)',
+    r08_curvas_sigma:'Resposta à força em função do ruído, quatro condições (18/12, em revisão)',r08_mapa_A_sigma:'Mapa força × ruído da resposta coerente (18/12, em revisão)',a1_cv_mapa_G1:'Grade sem dimensão: CV de H1 (18/12, em revisão)',a1_cobre4_G1:'Grade sem dimensão: onde H1 cobre o bloco M (18/12, em revisão)',a1_cv_mapa_G2:'Grade sem dimensão: CV de H0 simétrica (18/12, em revisão)'
   };
   G.mostrar=({tipo,passo})=>{
     cancelAnimationFrame(animado);frame=null;parar.hidden=true;
