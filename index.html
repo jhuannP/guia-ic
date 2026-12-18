@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversões geomagnéticas · Guia da IC</title>
+<link rel="stylesheet" href="assets/atlas.css">
+<link rel="stylesheet" href="assets/folhas.css">
+<link rel="stylesheet" href="assets/vozes.css">
+</head>
+<body>
+<header>
+  <button id="menu" aria-label="Sumário" aria-expanded="false" data-icon="menu"></button>
+  <svg class="marca" viewBox="-24 -21 48 42" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none"><g transform="rotate(-16)"><circle r="9"/><ellipse rx="5" ry="9"/><path d="M0-18V18M-9 0H9M-5-8C-26-25-28 25-5 8M5-8C26-25 28 25 5 8M-6-6C-18-14-19 14-6 6M6-6C18-14 19 14 6 6"/></g></svg>
+  <strong>Guia da IC</strong><span class="tema">Reversões geomagnéticas</span>
+  <button id="buscar" aria-label="Buscar no guia" data-icon="busca"><span>Buscar no guia</span><kbd>/</kbd></button>
+  <button id="acervo" aria-label="Todas as fontes" data-icon="livro"><span>Fontes</span></button>
+  <button id="vozes" aria-label="Comparar vozes" title="Comparar vozes" data-icon="som"><span>Vozes</span></button>
+  <button id="notas" aria-label="Minhas notas" data-icon="nota"><span>Notas</span></button>
+</header>
+<div id="sombra" hidden></div>
+<main>
+  <nav id="sumario" aria-label="Capítulos"><h2>Sumário <button id="fecharMenu" aria-label="Fechar sumário" data-icon="x"></button></h2><div id="lista"></div></nav>
+  <article id="texto" tabindex="0" aria-label="Leitura do capítulo"></article>
+  <aside id="apoio" aria-label="Material do trecho">
+    <div class="barra">
+      <button id="voltar" data-icon="voltar" hidden>Ver demonstração</button>
+      <span id="tipo"></span>
+      <button id="parar" aria-label="Pausar animação"></button>
+      <button id="ampliar" aria-label="Ampliar demonstração" data-icon="ampliar"></button>
+    </div>
+    <div id="conteudo">
+      <div id="palco"><div id="figura"></div><div id="ensaio" hidden></div><p id="legenda"></p></div>
+      <section id="consulta" hidden></section>
+      <section id="fontes"></section>
+    </div>
+  </aside>
+</main>
+<footer>
+  <div class="faixa"><span class="ondas" aria-hidden="true"></span><div><b id="faixa"></b><small id="status"></small></div></div>
+  <div class="controle">
+    <button id="antes" aria-label="Trecho anterior" data-icon="antes"></button>
+    <button id="play" aria-label="Ouvir capítulo" data-icon="play"></button>
+    <button id="depois" aria-label="Próximo trecho" data-icon="depois"></button>
+  </div>
+  <div class="tempo"><span id="decorrido"></span><input type="range" min="0" step=".1" value="0" id="progresso" aria-label="Posição no capítulo"><span id="duracao"></span></div>
+  <div class="configAudio">
+    <select id="narrador" title="Voz da narração" aria-label="Voz da narração">
+      <option value="lua" selected>Lua Nova</option>
+      <option value="dora">Dora</option>
+      <option value="faber">Faber</option>
+    </select>
+    <select id="velocidade" aria-label="Velocidade da narração"><option value=".75">0,75×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+  </div>
+  <label class="continua"><input type="checkbox" id="continuar"> Próximo capítulo</label>
+</footer>
+<audio id="voz" preload="metadata"></audio>
+<dialog id="modal"><div class="barra"><strong id="tituloModal"></strong><button id="menos" aria-label="Reduzir imagem">−</button><button id="mais" aria-label="Ampliar imagem">+</button><button id="fechar" aria-label="Fechar" data-icon="x"></button></div><div id="corpoModal"></div></dialog>
+<dialog id="comparar" aria-labelledby="tituloVozes">
+  <div class="topoVoz">
+    <div><h2 id="tituloVozes">Comparar narrações</h2><small>Português brasileiro · 10 cenários · 5 vozes</small></div>
+    <button id="sairVoz" aria-label="Fechar comparação" data-icon="x"></button>
+  </div>
+  <div class="conteudoVoz">
+    <div class="colunaTrecho">
+      <div class="passador">
+        <button id="cenarioAntes" aria-label="Cenário anterior" data-icon="voltar"></button>
+        <select aria-label="Escolher cenário" id="cenario"></select>
+        <button id="cenarioDepois" aria-label="Próximo cenário" data-icon="seta"></button>
+      </div>
+      <div id="metaVoz" class="meta"></div>
+      <h2 id="questaoVoz"></h2>
+      <p id="trechoVoz"></p>
+      <div id="formulaVoz" class="formula"></div>
+      <p id="dicaVoz"></p>
+    </div>
+    <div class="colunaVoz">
+      <label><input id="cego" type="checkbox"> Ocultar nomes para ouvir às cegas</label>
+      <div id="listaVoz"></div>
+      <button id="usarVoz"></button>
+      <small>Marque uma estrela para escolher a melhor leitura deste trecho.</small>
+      <details id="placar"><summary id="totalEscolhas"></summary>
+        <div id="contagens"></div>
+        <small id="salvarVoz">As estrelas registram sua preferência por trecho. Para trocar a narração dos capítulos, use o seletor de voz.</small>
+      </details>
+    </div>
+  </div>
+  <div class="playerVoz">
+    <div class="rotuloVoz"><strong id="nomeVoz"></strong><label><input type="checkbox" id="fila"> Ouvir as cinco em sequência</label></div>
+    <audio id="amostra" controls preload="metadata" aria-label="Ouvir a amostra selecionada"></audio>
+    <select id="ritmo" aria-label="Velocidade das amostras"><option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select>
+  </div>
+</dialog>
+<script src="assets/dados.js"></script>
+<script src="assets/nucleo.js"></script>
+<script src="assets/visuais-sim.js"></script>
+<script src="assets/visuais-espectro.js"></script>
+<script src="conteudo/fontes.js"></script>
+<script src="conteudo/paginas-pt.js"></script>
+<script src="conteudo/leituras.js"></script>
+<script src="conteudo/percurso.js"></script>
+<script src="conteudo/audio.js"></script>
+<script src="conteudo/trilhas.js"></script>
+<script src="assets/complementos.js"></script>
+<script src="assets/laboratorio.js"></script>
+<script src="assets/atlas.js"></script>
+<script src="assets/motor.js"></script>
+<script src="assets/publico.js"></script>
+<script src="conteudo/cenarios.js"></script>
+<script src="assets/vozes.js"></script>
+</body>
+</html>

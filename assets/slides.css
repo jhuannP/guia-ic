@@ -1,0 +1,54 @@
+/* Slides do guia da IC. As medidas do slide usam "em" a partir do tamanho de letra do .deck,
+   que slides.js ajusta para 1% da largura do slide: 100em = largura, 56.25em = altura (16:9). */
+body.slides { display: block; min-height: 100vh; overflow: hidden; background: #0c0812; }
+.deck { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100em; height: 56.25em; background: var(--painel); color: var(--tinta); overflow: hidden; display: grid; grid-template-rows: 4.2em 41.45em 8em 2.6em; font-size: 12px; }
+.deck > * { min-width: 0; }
+.s-topo { display: flex; align-items: center; gap: 1.4em; padding: 0 3em; border-bottom: .1em solid var(--linha); }
+.s-cap { font-size: 1.5em; font-weight: 700; color: var(--roxo); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deck .selo { font-size: .95em; border-width: .1em; padding: .25em .9em; }
+.s-num { font-size: 1.25em; color: var(--suave); font-variant-numeric: tabular-nums; }
+.s-palco { display: flex; align-items: center; justify-content: center; }
+.s-palco canvas { height: 40.8em; width: 68em; display: block; }
+.s-leg { margin: 0; padding: .3em 5em 0; font-family: var(--serif); font-size: 2.05em; line-height: 1.34; text-align: center; display: flex; align-items: center; justify-content: center; }
+.s-leg.longa { font-size: 1.72em; }
+.s-leg.oculta { visibility: hidden; }
+.s-pe { display: flex; align-items: center; gap: 2em; padding: 0 3em; border-top: .1em solid var(--linha); color: var(--suave); }
+.s-fonte { font-size: 1em; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-fonte code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; }
+.s-passos { display: flex; gap: .5em; }
+.s-passos i { width: .8em; height: .8em; border-radius: 50%; border: .1em solid var(--roxo2); }
+.s-passos i.feito { background: var(--roxo2); } .s-passos i.aqui { background: var(--roxo); border-color: var(--roxo); transform: scale(1.3); }
+.s-prog { position: absolute; left: 0; right: 0; bottom: 0; height: .35em; background: var(--linha); }
+.s-prog i { display: block; height: 100%; width: 0; background: var(--roxo); transition: width .25s; }
+
+.s-barra { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 6px; padding: 6px; background: rgba(30, 23, 41, .92); border: 1px solid #3a2d4e; border-radius: 12px; opacity: 0; transition: opacity .25s; z-index: 4; }
+body.mexeu .s-barra, .s-barra:focus-within { opacity: 1; }
+.s-barra button, .s-barra a { min-width: 38px; height: 36px; border-radius: 8px; border: 1px solid #3a2d4e; background: #2a2039; color: #efe9f7; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; padding: 0 9px; text-decoration: none; }
+.s-barra button:hover, .s-barra a:hover { border-color: #b58ae6; }
+.s-barra button.on { background: #8a5cc0; border-color: #b58ae6; }
+
+.s-notas { position: fixed; left: 0; top: 0; bottom: 0; width: min(380px, 86vw); background: var(--painel); color: var(--tinta); border-right: 1px solid var(--linha); padding: 18px 16px; overflow-y: auto; z-index: 3; box-shadow: 8px 0 30px rgba(0, 0, 0, .35); }
+.s-notas h2, .s-mapa h2 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--roxo); margin: 0 0 10px; }
+.s-notas ol { list-style: none; margin: 0; padding: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.55; }
+.s-notas li { padding: 5px 10px; border-left: 3px solid transparent; color: var(--suave); cursor: pointer; }
+.s-notas li.agora { color: var(--tinta); background: var(--roxo-claro); border-left-color: var(--roxo); }
+
+.s-mapa { position: fixed; inset: 0; background: var(--fundo); color: var(--tinta); overflow-y: auto; padding: 22px clamp(14px, 4vw, 48px) 40px; z-index: 5; }
+.s-mapa-topo { display: flex; align-items: center; justify-content: space-between; }
+.s-mapa-topo button { background: var(--painel2); border: 1px solid var(--linha); border-radius: 9px; padding: 7px 12px; }
+.s-mapa h3 { font-size: 1rem; margin: 20px 0 8px; } .s-mapa h3 span { color: var(--roxo); }
+.s-mapa .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.s-mapa .grade button { text-align: left; background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 9px 11px; font-size: .86rem; line-height: 1.3; display: flex; gap: 8px; }
+.s-mapa .grade button:hover { border-color: var(--roxo); } .s-mapa .grade button.aqui { background: var(--roxo-claro); border-color: var(--roxo); }
+.s-mapa .grade b { color: var(--suave); font-variant-numeric: tabular-nums; min-width: 2em; font-weight: 600; }
+.s-ajuda { margin-top: 26px; font-size: .82rem; color: var(--suave); }
+
+/* ---------- exportação em PDF: uma página 16:9 por slide (slides.html?pdf=1) ---------- */
+@page { size: 1280px 720px; margin: 0; }
+body.slides.pdf { overflow: visible; background: #fff; min-height: 0; }
+body.slides.pdf .s-barra, body.slides.pdf .s-notas, body.slides.pdf .s-mapa, body.slides.pdf > .deck { display: none !important; }
+.pag { position: relative; width: 1280px; height: 720px; font-size: 12.8px; background: var(--painel); color: var(--tinta); overflow: hidden; display: grid; grid-template-rows: 4.2em 40.25em 9.2em 2.6em; break-after: page; break-inside: avoid; }
+.pag .s-palco canvas, .pag .s-palco img { height: 39.6em; width: 66em; display: block; }
+.pag .s-leg { font-size: 1.5em; line-height: 1.3; padding: .2em 4.5em 0; }
+.pag .s-leg.longa { font-size: 1.22em; }
+@media print { body.slides.pdf { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

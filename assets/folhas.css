@@ -1,0 +1,22 @@
+.folhaPT{box-sizing:border-box;padding:32px 36px;background:white;color:#1d2928;font:21px/1.47 Georgia,"Times New Roman",serif;text-align:left;overflow-wrap:break-word}
+.folhaPT .creditoPT,.folhaPT .fimPT{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #c1d4d1;color:#345e59;font:600 15px/1.5 system-ui,sans-serif;padding-bottom:14px;margin-bottom:22px}
+.folhaPT .creditoPT span{white-space:nowrap}
+.folhaPT .fimPT{border:0;border-top:1px solid #c1d4d1;margin:25px 0 0;padding:12px 0 0;font-size:14px;font-weight:400}
+.folhaPT p{font:inherit;margin:.68em 0;color:inherit}
+.folhaPT h3{font:700 1.24em/1.27 Georgia,serif;letter-spacing:0;text-transform:none;margin:1em 0 .5em;color:#17332f}
+.folhaPT .notaPT{font: .85em/1.48 Georgia,serif;color:#394a49}
+.folhaPT mark,.folhaPT .grifoPT{background:#def4dd;color:inherit;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.folhaPT mark{padding:1px 2px}
+.folhaPT .contaPT{display:flex;gap:10px;align-items:center;margin:.65em 0;padding:10px 6px;font-size:1em;overflow-x:auto}
+.contaPT .katex,.contaPT .katex-display{margin:auto;flex:none;display:block}
+.contaPT span:last-child:not(.katex,.katex-display){font-size:.9em}
+.folhaPT math{font-family:"STIX Two Math","STIXGeneral","Cambria Math",math}
+.folhaPT pre{font:15px/1.55 Menlo,monospace;white-space:pre;overflow-x:auto;background:#f7f9f9;color:inherit;margin:1em 0;padding:10px 5px}
+.folhaPT .rolarPT{overflow-x:auto}
+.folhaPT table{border-collapse:collapse;width:100%;font:17px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+.folhaPT td,.folhaPT th{border:1px solid #b6cac6;padding:7px 6px;vertical-align:top}
+.folhaPT th{background:#eef5f4;text-align:left}
+.graficoPT{position:relative;container-type:inline-size}
+.graficoPT span{position:absolute;background:white;font:4cqw/1.1 Arial,sans-serif;white-space:nowrap}
+.graficoPT .freqPT{left:2.2%;top:79%;transform:translateY(-50%) rotate(-180deg);writing-mode:vertical-lr;padding:3% 0;width:5.6%;text-align:center}
+.graficoPT .milPT{left:25.9%;top:66.6%;color:#b22424;font-size:3.6cqw;padding:1.3% .5%}

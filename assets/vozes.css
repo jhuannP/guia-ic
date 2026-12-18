@@ -1,0 +1,56 @@
+#comparar{width:min(960px,95vw);max-height:94dvh;background:var(--paper);border:0;padding:0}
+.topoVoz,.conteudoVoz,.passador,.playerVoz,.colunaVoz label,#comparar [data-nome],#contagens div{display:flex;align-items:center}
+.topoVoz{justify-content:space-between;padding:18px 26px;background:var(--navy);color:white}
+.topoVoz h2{font-size:25px;margin:0 0 2px}
+.topoVoz small{color:#c9ddde}
+#sairVoz{width:36px;height:36px;border:1px solid #ffffff36;border-radius:50%}
+#sairVoz:hover{color:var(--gold)}
+.conteudoVoz{align-items:stretch;overflow:auto;overscroll-behavior:contain;min-height:0}
+.colunaTrecho{padding:25px 30px;flex:1;min-width:0}
+.passador{gap:8px;margin-bottom:25px}
+.passador button,.passador select,#ritmo{border:1px solid var(--line);background:white;height:37px;border-radius:6px}
+.passador button{width:37px;flex:none}
+.passador select{min-width:0;flex:1;padding-inline:12px;font-weight:600;font-size:14px}
+#questaoVoz{font-size:clamp(26px,2.2vw,34px);letter-spacing:-.03em;margin:7px 0 15px;line-height:1.1}
+#trechoVoz{font:20px/1.46 var(--serif);margin:0}
+#formulaVoz{font:20px var(--serif)}
+#dicaVoz{padding:12px 15px;font-size:14px;line-height:1.5;color:#60461d;border-left:3px solid #d3a053;background:#fff4df;margin:20px 0 0}
+.colunaVoz{width:39%;padding:25px;background:#f3f6f4;border-left:1px solid var(--line)}
+.colunaVoz label,.rotuloVoz label{gap:6px;cursor:pointer;font-size:13px;line-height:1.4}
+#comparar input[type=checkbox]{height:16px;width:16px;margin:0 4px 0 0;vertical-align:middle}
+#listaVoz{display:grid;gap:7px;margin:14px 0 10px}
+#comparar [data-nome]{border-radius:8px;background:white;border:1px solid #d7e1de;min-height:58px;padding-right:6px}
+#comparar [data-nome].selecionada{background:#e0efea;border-color:var(--petrol)}
+.ouvirVoz{font-size:15px;font-weight:600;justify-content:start;text-align:left;padding:8px 10px;gap:13px;flex:auto;min-height:52px}
+.ouvirVoz small{display:block;font-size:12px;margin-top:1px}
+.ouvirVoz>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--petrol);background:#edf4f1}
+.ouvirVoz:hover>span:first-child,.selecionada .ouvirVoz>span:first-child{color:white;background:var(--petrol)}
+.ouvirVoz .icon{width:17px;height:17px}
+.favorita{width:40px;height:40px;color:#69857d;fill:none}
+.favorita .icon{height:22px;width:22px}
+.favorita:hover,.favorita[aria-pressed=true]{color:#9e590c;fill:#fbc063}
+#placar{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:600 14px/1.4 var(--sans);color:var(--petrol)}
+#contagens{padding-block:10px}#contagens div{justify-content:space-between;font-weight:400;margin-block:5px}
+.playerVoz{padding:12px 24px;gap:15px;border-top:1px solid var(--line);background:white;flex-shrink:0}
+.rotuloVoz{min-width:205px}.rotuloVoz label{display:block;margin-top:6px;color:var(--mut)}
+#amostra{flex:1;min-width:0;width:100%;height:48px}
+#ritmo{padding:4px;font-size:14px}
+@media(max-width:1010px){header .tema{display:none}}
+@media(max-width:760px){
+ #comparar{width:96vw;max-width:none;max-height:96dvh}
+ .topoVoz{padding:12px 15px}.topoVoz h2{font-size:21px}.topoVoz small{font-size:12px}
+ .conteudoVoz{display:block}.colunaTrecho,.colunaVoz{width:100%;padding:14px 16px}
+ .passador{margin-bottom:12px}.passador select{padding-inline:6px}
+ #trechoVoz{font-size:17px;line-height:1.37}#questaoVoz{font-size:23px;margin-bottom:10px}
+ #dicaVoz{margin-top:10px;font-size:13px;padding:9px 11px}
+ .colunaVoz{border-width:1px 0 0;border-style:solid;border-color:var(--line)}
+ .playerVoz{padding:8px 11px;gap:6px;display:grid;grid-template-columns:1fr auto}
+ .rotuloVoz{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .rotuloVoz label{margin-top:0;font-size:12px}
+ #amostra{height:39px}#ritmo{width:64px}
+ #comparar [data-nome],.ouvirVoz{min-height:45px}.ouvirVoz{padding-block:5px}
+}
+@media(max-width:370px){header{gap:2px;padding:0 7px}.marca{display:none}}
+#usarVoz{width:100%;font:600 13px/1.4 var(--sans);padding:9px 8px;border-radius:7px;background:var(--petrol);color:white;margin-bottom:10px}
+#usarVoz:hover{background:var(--navy)}
+#usarVoz:disabled{background:#e2efea;color:var(--petrol);opacity:1}

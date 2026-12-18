@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides do guia da IC</title>
+<link rel="stylesheet" href="assets/guia.css">
+<link rel="stylesheet" href="assets/slides.css">
+</head>
+<body class="slides">
+<div class="deck" id="deck">
+  <header class="s-topo">
+    <span class="s-cap" id="s-cap"></span>
+    <span class="selo" id="s-selo"></span>
+    <span class="s-num" id="s-num"></span>
+  </header>
+  <div class="s-palco"><canvas id="tela" role="img" aria-label="Animação do slide"></canvas></div>
+  <p class="s-leg" id="s-leg" aria-live="polite"></p>
+  <footer class="s-pe">
+    <span class="s-fonte" id="s-fonte"></span>
+    <span class="s-passos" id="s-passos" aria-hidden="true"></span>
+  </footer>
+  <div class="s-prog"><i id="s-prog"></i></div>
+</div>
+
+<nav class="s-barra" id="s-barra" aria-label="Controles dos slides">
+  <button data-a="ant" title="Passo anterior (←)">◀</button>
+  <button data-a="prox" title="Próximo passo (→ ou espaço)">▶</button>
+  <button data-a="mapa" title="Todos os slides (O)">▦</button>
+  <button data-a="notas" title="Texto completo do slide (N)">≡</button>
+  <button data-a="voz" title="Narrar em voz alta (V)" id="b-voz">🔈</button>
+  <button data-a="auto" title="Seguir sozinho (A)" id="b-auto">⏵⏵</button>
+  <button data-a="tema" title="Tema claro ou escuro (T)">◐</button>
+  <button data-a="cheia" title="Tela cheia (F)">⛶</button>
+  <a href="index.html" title="Abrir o guia narrado">Guia</a>
+</nav>
+
+<aside class="s-notas" id="s-notas" hidden>
+  <h2>Texto do slide</h2>
+  <ol id="s-falas"></ol>
+</aside>
+
+<div class="s-mapa" id="s-mapa" hidden>
+  <div class="s-mapa-topo"><h2>Todos os slides</h2><button data-a="mapa">Fechar (Esc)</button></div>
+  <div id="s-lista"></div>
+  <p class="s-ajuda">→ ou espaço: próximo passo · ←: passo anterior · ↓ e ↑: próximo slide e slide anterior · F: tela cheia · N: texto · O: todos os slides · V: narrar · A: seguir sozinho · T: tema</p>
+</div>
+
+<script src="assets/dados.js"></script>
+<script src="assets/nucleo.js"></script>
+<script src="assets/visuais-base.js"></script>
+<script src="assets/visuais-sim.js"></script>
+<script src="assets/visuais-espectro.js"></script>
+<script src="conteudo/parte1.js"></script>
+<script src="conteudo/parte2.js"></script>
+<script src="conteudo/parte3.js"></script>
+<script src="conteudo/parte4.js"></script>
+<script src="conteudo/acervo.js"></script>
+<script src="conteudo/parte5.js"></script>
+<script src="assets/slides.js"></script>
+</body>
+</html>
